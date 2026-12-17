@@ -21,7 +21,7 @@
         group: "{{ install.os.non_root_user.name }}"
 
     # K3s does not have control-plane in a pod, get IPs of nodes in control-plane
-    - name: Determine InternalIP's for ControlPlane nodes
+    - name: Determine InternalIPs for ControlPlane nodes
       ansible.builtin.command:
         argv:
           - /usr/local/bin/kubectl
@@ -33,7 +33,7 @@
       register: controlPlaneIPs
       changed_when: controlPlaneIPs.rc == 0
 
-    - name: Determine InternalIP's for Worker nodes
+    - name: Determine InternalIPs for Worker nodes
       ansible.builtin.command:
         argv:
           - /usr/local/bin/kubectl
